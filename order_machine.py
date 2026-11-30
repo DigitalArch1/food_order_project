@@ -93,7 +93,7 @@ def add_to_cart(cart, item_number):
     print(f"Added {quantity} x {menu[item_number]['name']}")
 
 
-def remove_from_cart(cart):
+def remove_from_cart(cart): #ask which item to remove corresponding to item number
     if not cart:
         print("Your cart is empty")
         return
@@ -117,7 +117,7 @@ def ask_for_tip_percent():
 
 def save_order(customer_name, cart, total):
     # save order to text file
-    try:
+    try: #to make sure we parse properly
         with open(ORDERS_FILE, "a") as orders_file:
             orders_file.write(f"Order for {customer_name}\n")
             for item_number, quantity in cart.items():
@@ -158,7 +158,7 @@ def main():
     cart = {}
     show_menu()
 
-    while True:
+    while True: 
         print("\nType an item number to add it")
         print("m = menu, s = search, v = view cart, r = remove, c = checkout, q = quit")
         choice = input("> ").strip().lower()
