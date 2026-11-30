@@ -1,7 +1,4 @@
-# Food ordering program. Running this file opens the window with pictures.
-# Run it with --terminal to use the command-line version instead.
-
-import sys
+# Command-line food ordering program.
 
 TAX_RATE = 0.08
 ORDERS_FILE = "orders.txt"
@@ -16,39 +13,15 @@ def print_store_banner():
 # Keep items of the same category together so the menu prints nicely.
 menu = {
     1: {"name": "Cheeseburger", "price": 8.50, "type": "Mains"},
-    2: {"name": "Chicken Burger", "price": 8.00, "type": "Mains"},
-    3: {"name": "Veggie Burger", "price": 7.50, "type": "Mains"},
-    4: {"name": "Margherita Pizza", "price": 10.00, "type": "Mains"},
-    5: {"name": "Pepperoni Pizza", "price": 11.50, "type": "Mains"},
-    6: {"name": "Spaghetti", "price": 9.50, "type": "Mains"},
-    7: {"name": "Chicken Wrap", "price": 7.00, "type": "Mains"},
-    8: {"name": "Fish and Chips", "price": 11.00, "type": "Mains"},
-    9: {"name": "Fries", "price": 3.50, "type": "Sides"},
-    10: {"name": "Onion Rings", "price": 4.00, "type": "Sides"},
-    11: {"name": "Side Salad", "price": 3.75, "type": "Sides"},
-    12: {"name": "Garlic Bread", "price": 3.50, "type": "Sides"},
-    13: {"name": "Chicken Nuggets", "price": 5.00, "type": "Sides"},
-    14: {"name": "Soda", "price": 2.00, "type": "Drinks"},
-    15: {"name": "Lemonade", "price": 2.50, "type": "Drinks"},
-    16: {"name": "Iced Tea", "price": 2.50, "type": "Drinks"},
-    17: {"name": "Coffee", "price": 2.75, "type": "Drinks"},
-    18: {"name": "Water", "price": 1.00, "type": "Drinks"},
-    19: {"name": "Ice Cream", "price": 3.50, "type": "Desserts"},
-    20: {"name": "Brownie", "price": 4.00, "type": "Desserts"},
-    21: {"name": "Cheesecake", "price": 5.00, "type": "Desserts"},
-    22: {"name": "Tomato Soup", "price": 4.50, "type": "Soups"},
-    23: {"name": "Chicken Noodle Soup", "price": 5.00, "type": "Soups"},
-    24: {"name": "Clam Chowder", "price": 5.50, "type": "Soups"},
-    25: {"name": "Caesar Salad", "price": 7.50, "type": "Salads"},
-    26: {"name": "Greek Salad", "price": 7.00, "type": "Salads"},
-    27: {"name": "Chicken Salad", "price": 8.50, "type": "Salads"},
-    28: {"name": "Mini Burger", "price": 5.00, "type": "Kids"},
-    29: {"name": "Mac and Cheese", "price": 5.50, "type": "Kids"},
-    30: {"name": "Kids Nuggets and Fries", "price": 5.50, "type": "Kids"},
-    31: {"name": "Pancakes", "price": 6.50, "type": "Breakfast"},
-    32: {"name": "Omelette", "price": 7.00, "type": "Breakfast"},
-    33: {"name": "Bacon and Eggs", "price": 7.50, "type": "Breakfast"},
-    34: {"name": "French Toast", "price": 6.75, "type": "Breakfast"},
+    2: {"name": "Margherita Pizza", "price": 10.00, "type": "Mains"},
+    3: {"name": "Spaghetti", "price": 9.50, "type": "Mains"},
+    4: {"name": "Chicken Wrap", "price": 7.00, "type": "Mains"},
+    5: {"name": "Fries", "price": 3.50, "type": "Sides"},
+    6: {"name": "Onion Rings", "price": 4.00, "type": "Sides"},
+    7: {"name": "Soda", "price": 2.00, "type": "Drinks"},
+    8: {"name": "Lemonade", "price": 2.50, "type": "Drinks"},
+    9: {"name": "Ice Cream", "price": 3.50, "type": "Desserts"},
+    10: {"name": "Brownie", "price": 4.00, "type": "Desserts"},
 }
 
 
@@ -211,10 +184,4 @@ def main():
 
 
 if __name__ == "__main__":
-    if "--terminal" in sys.argv:
-        main()
-    else:
-        # imported here because food_gui.py imports this file, so importing
-        # it at the top would make the two files import each other in a loop
-        import food_gui
-        food_gui.main()
+    main()
