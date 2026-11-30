@@ -1,4 +1,7 @@
-# Command-line food ordering program.
+# Food ordering program. Running this file opens the window with pictures.
+# Run it with --terminal to use the command-line version instead.
+
+import sys
 
 TAX_RATE = 0.08
 ORDERS_FILE = "orders.txt"
@@ -208,4 +211,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "--terminal" in sys.argv:
+        main()
+    else:
+        # imported here because food_gui.py imports this file, so importing
+        # it at the top would make the two files import each other in a loop
+        import food_gui
+        food_gui.main()
